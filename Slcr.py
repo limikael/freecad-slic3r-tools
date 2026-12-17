@@ -16,6 +16,31 @@ def exportVisible():
     except Exception as e:
         DialogUtil.showErrorMessage(e)
 
+def exportEachBody():
+    try:
+        doc = SlcrDoc()
+        out_dir, exported = doc.exportEachBody(center_on_plate=True)
+        names = "\n".join("  - " + os.path.basename(p) for p in exported)
+        DialogUtil.showInfoMessage(
+            f"Exported {len(exported)} body STLs to:\n{out_dir}\n\n{names}"
+        )
+    except Exception as e:
+        DialogUtil.showErrorMessage(e)
+
+def arrangeBodiesOnPlate():
+    try:
+        import FreeCADGui
+        doc = SlcrDoc()
+        plate_doc, count = doc.arrangeBodiesOnPlate()
+        if FreeCADGui.ActiveDocument:
+            FreeCADGui.ActiveDocument.ActiveView.viewIsometric()
+            FreeCADGui.ActiveDocument.ActiveView.fitAll()
+        DialogUtil.showInfoMessage(
+            f"Arranged {count} bodies on Z=0 print plate in '{plate_doc.Name}'."
+        )
+    except Exception as e:
+        DialogUtil.showErrorMessage(e)
+
 def slice():
     global Slcr_subprocess
 

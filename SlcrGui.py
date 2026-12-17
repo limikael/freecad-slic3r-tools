@@ -63,7 +63,39 @@ class CmdExportGcode:
                 "Export visible as .gcode"
         }
 
+class CmdExportEachBody:
+    def Activated(self):
+        Slcr.devReload()
+        Slcr.exportEachBody()
+    def IsActive(self):
+        return True
+    def GetResources(self):
+        return {
+            'Pixmap': os.path.dirname(__file__)+"/Resources/icons/Stl.svg",
+            'MenuText': 'Export each Body as .stl',
+            'ToolTip':
+                "Make all PartDesign Bodies visible and export each\n"+
+                "Body as its own centered STL in the STL/ folder."
+        }
+
+class CmdArrangePlate:
+    def Activated(self):
+        Slcr.devReload()
+        Slcr.arrangeBodiesOnPlate()
+    def IsActive(self):
+        return True
+    def GetResources(self):
+        return {
+            'Pixmap': os.path.dirname(__file__)+"/Resources/icons/Slic3r.svg",
+            'MenuText': 'Arrange Bodies on Print Plate',
+            'ToolTip':
+                "Create a new temporary PrintPlate document with\n"+
+                "all Bodies laid out flat (Z=0) in a grid."
+        }
+
 FreeCADGui.addCommand('Slcr_ExportVisible', CmdExportVisible())
+FreeCADGui.addCommand('Slcr_ExportEachBody', CmdExportEachBody())
+FreeCADGui.addCommand('Slcr_ArrangePlate', CmdArrangePlate())
 FreeCADGui.addCommand('Slcr_Slice', CmdSlice())
 FreeCADGui.addCommand('Slcr_SliceInfo', CmdSliceInfo())
 FreeCADGui.addCommand('Slcr_ExportGcode', CmdExportGcode())

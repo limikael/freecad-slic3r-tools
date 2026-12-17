@@ -18,6 +18,8 @@ class SlcrWorkbench ( Workbench ):
         import SlcrGui,SlcrRoot,os
         commands=[
             'Slcr_ExportVisible',
+            'Slcr_ExportEachBody',
+            'Slcr_ArrangePlate',
             'Slcr_Slice',
             'Slcr_SliceInfo',
             'Slcr_ExportGcode'
