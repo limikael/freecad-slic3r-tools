@@ -49,6 +49,14 @@ This command exports the current document as a .stl file. It works in a similar 
 the menu. However, while the default export option requires you to first select which objects you want to export, this
 option exports all visible object. There is no prompt to ask for a file name, the name of the exported .stl file will be derived from your document file name.
 
+### Export each Body as .stl
+Makes all `PartDesign::Body` (or `Part::Feature` fallback) solids visible, automatically orients each part for FDM 3D printing (maximizing flat bed-contact surface area while minimizing downward overhangs and center-of-mass height), centers each part at `X=0, Y=0, Z=0`, and exports each Body as its own `<BodyLabel>.stl` file into a `STL/` subfolder next to your `.FCStd` document (or into your configured STL destination directory).
+
+Works directly on your main parametric `.FCStd` document as well as on an unsaved `_PrintPlate` document created by **Arrange Bodies on Print Plate**.
+
+### Arrange Bodies on Print Plate
+Creates a new temporary `<DocName>_PrintPlate` document containing non-parametric copies of every `PartDesign::Body`, auto-oriented for FDM 3D printing and laid out flat on `Z=0` in a `10 mm`-spaced grid (`220 mm` max row width) without modifying placements in your original parametric assembly.
+
 <img align="right" width="50" src="https://raw.githubusercontent.com/limikael/freecad-slic3r-tools/master/Resources/icons/Slic3r.svg?sanitize=true">
 
 ### Run Slic3r
@@ -68,3 +76,8 @@ Export .gcode for the current document, with the current slic3r settings. In ord
 All types of feedback, suggestions and contributions are much welcome!
 
 For discussion, you can use [this thread on the FreeCAD forum](https://forum.freecadweb.org/viewtopic.php?f=9&t=36342). 
+
+## Support & Donations
+
+- **Ko-fi:** [https://ko-fi.com/dotslashsuperstar](https://ko-fi.com/dotslashsuperstar)
+- **Bitcoin (BTC):** `bc1qu0me8tyyz0slhuwgxf6dnj7hg98n9ea8nxlyrp`
