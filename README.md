@@ -76,3 +76,8 @@ Export .gcode for the current document, with the current slic3r settings. In ord
 All types of feedback, suggestions and contributions are much welcome!
 
 For discussion, you can use [this thread on the FreeCAD forum](https://forum.freecadweb.org/viewtopic.php?f=9&t=36342). 
+
+## Support & Donations
+
+- **Ko-fi:** [https://ko-fi.com/dotslashsuperstar](https://ko-fi.com/dotslashsuperstar)
+- **Bitcoin (BTC):** `bc1qu0me8tyyz0slhuwgxf6dnj7hg98n9ea8nxlyrp`
